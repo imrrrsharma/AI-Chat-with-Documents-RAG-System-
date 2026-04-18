@@ -10,10 +10,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
-    # OpenAI
-    openai_api_key: str
-    openai_model: str = "gpt-4o"
-    openai_embedding_model: str = "text-embedding-3-small"
+    # Anthropic
+    anthropic_api_key: str
+    anthropic_model: str = "claude-sonnet-4-6"
+
+    # Embeddings — local sentence-transformers model (no API key needed)
+    embedding_model: str = "all-MiniLM-L6-v2"
+    embedding_dimension: int = 384
 
     # RAG tuning
     chunk_size: int = 800

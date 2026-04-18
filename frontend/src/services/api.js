@@ -2,9 +2,10 @@ import axios from 'axios';
 
 const BASE_URL = process.env.REACT_APP_API_URL || '';
 
+// Short timeout for quick reads; upload/embedding can take 2–3 min for large PDFs
 const client = axios.create({
   baseURL: BASE_URL,
-  timeout: 30000,
+  timeout: 15000,
 });
 
 export const uploadDocument = async (file, onProgress) => {
@@ -13,6 +14,7 @@ export const uploadDocument = async (file, onProgress) => {
 
   const { data } = await client.post('/upload', form, {
     headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: 180000, // 3 minutes — embedding large PDFs via OpenAI takes time
     onUploadProgress: (e) => {
       if (onProgress && e.total) {
         onProgress(Math.round((e.loaded / e.total) * 100));
